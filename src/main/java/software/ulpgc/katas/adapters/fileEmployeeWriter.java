@@ -19,18 +19,18 @@ public class fileEmployeeWriter implements EmployeeWriter {
     public void write(List<Employee> employees) {
         try(OutputStream outputStream = Files.newOutputStream(path)) {
             write(outputStream, employees);
-        } catch (FileNotFoundException e) {
-            throw new RuntimeException(e);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
 
     private void write(OutputStream out, List<Employee> employees) throws IOException {
-        write(new OutputStreamWriter(out), employees);
+        try(Writer w = new OutputStreamWriter(out)) {
+            write(w, employees);
+        }
     }
 
-    private static String HEADER = "name\tbirthdate\tgender\tdepartment\tsalary";
+    private static final String HEADER = "name\tbirthdate\tgender\tdepartment\tsalary\n";
 
     private void write(Writer writer, List<Employee> employees) throws IOException {
         writer.write(HEADER);
@@ -45,7 +45,7 @@ public class fileEmployeeWriter implements EmployeeWriter {
     }
 
     private String serialize(Employee employee) {
-        return String.format("%s/t%s/t%s/t%s/t%d",
+        return String.format("%s\t%s\t%s\t%s\t%d\n",
                 employee.name(),
                 employee.birthdate(),
                 employee.gender().getValue(),

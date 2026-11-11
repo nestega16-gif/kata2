@@ -6,5 +6,5 @@ import java.io.IOException;
 import java.util.List;
 
 public interface EmployeeReader{
-    List<Employee> load() throws RuntimeException;
+    List<Employee> load();
 }

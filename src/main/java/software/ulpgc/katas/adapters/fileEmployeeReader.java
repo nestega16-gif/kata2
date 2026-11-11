@@ -37,7 +37,7 @@ public class fileEmployeeReader implements EmployeeReader {
     }
 
     private Employee toEmployee(String line) {
-        return toEmployee(line.split("/t"));
+        return toEmployee(line.split("\t"));
     }
 
     private Employee toEmployee(String[] line) {
