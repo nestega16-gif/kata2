@@ -30,6 +30,7 @@ public class fileEmployeeReader implements EmployeeReader {
     private List<Employee> loadFrom(Reader reader) throws IOException {
         return reader.readAllLines()
                 .stream()
+                .skip(1)
                 .map(this::toEmployee).toList();
     }
 
