@@ -39,3 +39,5 @@ build/
 
 ### Mac OS ###
 .DS_Store
+### Generated output ###
+src/main/resources/employee-out.tsv
