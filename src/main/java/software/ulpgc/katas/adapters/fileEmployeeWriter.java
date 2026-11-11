@@ -4,18 +4,20 @@ import software.ulpgc.katas.model.Employee;
 import software.ulpgc.katas.ports.EmployeeWriter;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 public class fileEmployeeWriter implements EmployeeWriter {
-    private final String fileName;
+    private final Path path;
 
-    public fileEmployeeWriter(String fileName) {
-        this.fileName = fileName;
+    public fileEmployeeWriter(Path path) {
+        this.path = path;
     }
 
     @Override
     public void write(List<Employee> employees) {
-        try(OutputStream outputStream = new FileOutputStream(fileName)) {
+        try(OutputStream outputStream = Files.newOutputStream(path)) {
             write(outputStream, employees);
         } catch (FileNotFoundException e) {
             throw new RuntimeException(e);

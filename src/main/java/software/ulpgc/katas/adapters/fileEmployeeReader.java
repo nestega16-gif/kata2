@@ -5,18 +5,20 @@ import software.ulpgc.katas.model.Gender;
 import software.ulpgc.katas.ports.EmployeeReader;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
 
 public class fileEmployeeReader implements EmployeeReader {
-    private final String fileName;
-    public fileEmployeeReader(String fileName) {
-        this.fileName = fileName;
+    private final Path path;
+    public fileEmployeeReader(Path path) {
+        this.path = path;
     }
 
     @Override
     public List<Employee> load() {
-        try(InputStream in = new FileInputStream(fileName)) {
+        try(InputStream in =  Files.newInputStream(path)) {
             return loadFrom(in);
         } catch (IOException e) {
             throw new RuntimeException(e);
