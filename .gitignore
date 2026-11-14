@@ -3,8 +3,8 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 .kotlin
-.class
-.jar
+*.class
+*.jar
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
