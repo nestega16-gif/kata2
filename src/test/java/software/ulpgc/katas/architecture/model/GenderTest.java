@@ -1,4 +1,4 @@
-package software.ulpgc.katas.model;
+package software.ulpgc.katas.architecture.model;
 
 import org.junit.jupiter.api.Test;
 
@@ -27,7 +27,8 @@ class GenderTest {
 
     @Test
     void getValue_returns_text_representation() {
-        assertEquals("Male", Gender.Male.getValue());
-        assertEquals("Female", Gender.Female.getValue());
+        assertEquals("male", Gender.Male.getValue());
+        assertEquals("female", Gender.Female.getValue());
+        assertEquals("unknown", Gender.Unknown.getValue());
     }
 }

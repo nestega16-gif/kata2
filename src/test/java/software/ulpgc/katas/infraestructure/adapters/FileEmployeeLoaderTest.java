@@ -1,9 +1,9 @@
-package software.ulpgc.katas.adapters;
+package software.ulpgc.katas.infraestructure.adapters;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import software.ulpgc.katas.model.Employee;
-import software.ulpgc.katas.model.Gender;
+import software.ulpgc.katas.architecture.model.Employee;
+import software.ulpgc.katas.architecture.model.Gender;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -12,7 +12,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class fileEmployeeReaderTest {
+class FileEmployeeLoaderTest {
 
     @TempDir
     Path tempDir;
@@ -30,30 +30,30 @@ class fileEmployeeReaderTest {
                 "Ana\t1985-03-12\tFemale\tSales\t32000",
                 "Carlos\t1979-07-25\tMale\tEngineering\t54000");
 
-        List<Employee> employees = new fileEmployeeReader(file).load();
+        List<Employee> employees = new FileEmployeeLoader(file).load();
 
         assertEquals(List.of(
-                Employee.of("Ana", LocalDate.of(1985, 3, 12), Gender.Female, "Sales", 32000),
-                Employee.of("Carlos", LocalDate.of(1979, 7, 25), Gender.Male, "Engineering", 54000)
+                new Employee("Ana", LocalDate.of(1985, 3, 12), Gender.Female, "Sales", 32000),
+                new Employee("Carlos", LocalDate.of(1979, 7, 25), Gender.Male, "Engineering", 54000)
         ), employees);
     }
 
     @Test
     void load_returns_empty_list_when_only_header() throws Exception {
         Path file = tsv("name\tbirthdate\tgender\tdepartment\tsalary");
-        assertTrue(new fileEmployeeReader(file).load().isEmpty());
+        assertTrue(new FileEmployeeLoader(file).load().isEmpty());
     }
 
     @Test
     void load_throws_when_file_does_not_exist() {
         Path missing = tempDir.resolve("missing.tsv");
-        assertThrows(RuntimeException.class, () -> new fileEmployeeReader(missing).load());
+        assertThrows(RuntimeException.class, () -> new FileEmployeeLoader(missing).load());
     }
 
     @Test
     void load_reads_project_input_file() {
         Path input = Path.of("src", "main", "resources", "employee-in.tsv");
-        List<Employee> employees = new fileEmployeeReader(input).load();
+        List<Employee> employees = new FileEmployeeLoader(input).load();
         assertFalse(employees.isEmpty());
         assertEquals("Ana García López", employees.getFirst().name());
     }

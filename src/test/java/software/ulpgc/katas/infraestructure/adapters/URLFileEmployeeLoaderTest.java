@@ -1,9 +1,9 @@
-package software.ulpgc.katas.adapters;
+package software.ulpgc.katas.infraestructure.adapters;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import software.ulpgc.katas.model.Employee;
-import software.ulpgc.katas.model.Gender;
+import software.ulpgc.katas.architecture.model.Employee;
+import software.ulpgc.katas.architecture.model.Gender;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -12,7 +12,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class urlEmployeeReaderTest {
+class URLFileEmployeeLoaderTest {
 
     @TempDir
     Path tempDir;
@@ -24,16 +24,16 @@ class urlEmployeeReaderTest {
                 "name\tbirthdate\tgender\tdepartment\tsalary",
                 "Ana\t1985-03-12\tFemale\tSales\t32000"));
 
-        List<Employee> employees = new urlEmployeeReader(file.toUri().toURL()).load();
+        List<Employee> employees = new URLFileEmployeeLoader(file.toUri().toURL()).load();
 
         assertEquals(List.of(
-                Employee.of("Ana", LocalDate.of(1985, 3, 12), Gender.Female, "Sales", 32000)
+                new Employee("Ana", LocalDate.of(1985, 3, 12), Gender.Female, "Sales", 32000)
         ), employees);
     }
 
     @Test
     void load_throws_when_url_cannot_be_opened() throws Exception {
         var missing = tempDir.resolve("missing.tsv").toUri().toURL();
-        assertThrows(RuntimeException.class, () -> new urlEmployeeReader(missing).load());
+        assertThrows(RuntimeException.class, () -> new URLFileEmployeeLoader(missing).load());
     }
 }
