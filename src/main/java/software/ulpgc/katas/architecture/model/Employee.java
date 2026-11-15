@@ -12,7 +12,11 @@ public record Employee(String name, LocalDate birthdate, Gender gender, String d
         return employees.stream().map(e -> Employee.of(e, e.salary+salaryIncrementation)).toList();
     }
 
-    private static Employee of(Employee e, long salary) {
+    public static Employee of(Employee e, long salary) {
         return new Employee(e.name(), e.birthdate, e.gender, e.department, salary);
+    }
+
+    public static Employee of(String name, String birthdate, String gender, String department, String salary){
+        return new Employee(name, LocalDate.parse(birthdate), Gender.of(gender), department, Long.parseLong(salary));
     }
 }
