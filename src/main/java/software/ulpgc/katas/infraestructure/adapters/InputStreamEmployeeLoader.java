@@ -2,7 +2,7 @@ package software.ulpgc.katas.infraestructure.adapters;
 
 import software.ulpgc.katas.architecture.model.Employee;
 import software.ulpgc.katas.architecture.ports.EmployeeLoader;
-import software.ulpgc.katas.architecture.ports.EmployeeSerializer;
+import software.ulpgc.katas.architecture.ports.EmployeeDeserializer;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -15,9 +15,9 @@ import java.util.List;
 public class InputStreamEmployeeLoader  implements EmployeeLoader {
     private final InputStream inputStream;
     private static final Charset CODIFICATION = StandardCharsets.UTF_8;
-    private final EmployeeSerializer serializer;
+    private final EmployeeDeserializer serializer;
 
-    public InputStreamEmployeeLoader(InputStream inputStream, EmployeeSerializer serializer) {
+    public InputStreamEmployeeLoader(InputStream inputStream, EmployeeDeserializer serializer) {
         this.inputStream = inputStream;
         this.serializer = serializer;
     }
@@ -34,7 +34,7 @@ public class InputStreamEmployeeLoader  implements EmployeeLoader {
 
     private List<Employee> load(Reader reader) throws IOException {
         return reader.readAllLines()
-                .stream().skip(1).map(s -> serializer.serialize(s)).toList();
+                .stream().skip(1).map(serializer::serialize).toList();
     }
 
 }

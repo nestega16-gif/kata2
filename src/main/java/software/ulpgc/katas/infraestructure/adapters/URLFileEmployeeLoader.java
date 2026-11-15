@@ -2,14 +2,11 @@ package software.ulpgc.katas.infraestructure.adapters;
 
 import software.ulpgc.katas.architecture.model.Employee;
 import software.ulpgc.katas.architecture.ports.EmployeeLoader;
-import software.ulpgc.katas.architecture.ports.EmployeeSerializer;
+import software.ulpgc.katas.architecture.ports.EmployeeDeserializer;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.Reader;
 import java.net.URL;
-import java.net.URLClassLoader;
 import java.util.List;
 
 public class URLFileEmployeeLoader implements EmployeeLoader {
@@ -28,7 +25,7 @@ public class URLFileEmployeeLoader implements EmployeeLoader {
         }
     }
 
-    private static final EmployeeSerializer EMPLOYEE_SERIALIZER = new TSVEmployeeSerializer();
+    private static final EmployeeDeserializer EMPLOYEE_SERIALIZER = new TSVEmployeeDeserializer();
     private List<Employee> load(InputStream in) {
         EmployeeLoader inputStreamEmployeeLoader = new InputStreamEmployeeLoader(in, EMPLOYEE_SERIALIZER);
         return inputStreamEmployeeLoader.load();
