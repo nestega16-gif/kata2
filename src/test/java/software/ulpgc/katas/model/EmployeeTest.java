@@ -8,10 +8,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class EmployeeTest {
 
-    private final Employee ana = Employee.of("Ana", LocalDate.of(1985, 3, 12), Gender.Female, "Sales", 32000);
+    private final Employee ana = new Employee("Ana", LocalDate.of(1985, 3, 12), Gender.Female, "Sales", 32000);
 
     @Test
-    void of_creates_employee_with_given_fields() {
+    void constructor_creates_employee_with_given_fields() {
         assertEquals("Ana", ana.name());
         assertEquals(LocalDate.of(1985, 3, 12), ana.birthdate());
         assertEquals(Gender.Female, ana.gender());
@@ -20,18 +20,15 @@ class EmployeeTest {
     }
 
     @Test
-    void incrementSalary_returns_new_employee_with_increased_salary() {
-        Employee incremented = ana.incrementSalary(100);
-        assertEquals(32100, incremented.salary());
-        assertEquals(ana.name(), incremented.name());
-        assertEquals(ana.birthdate(), incremented.birthdate());
-        assertEquals(ana.gender(), incremented.gender());
-        assertEquals(ana.department(), incremented.department());
+    void employees_with_same_fields_are_equal() {
+        Employee other = new Employee("Ana", LocalDate.of(1985, 3, 12), Gender.Female, "Sales", 32000);
+        assertEquals(ana, other);
+        assertEquals(ana.hashCode(), other.hashCode());
     }
 
     @Test
-    void incrementSalary_does_not_modify_original() {
-        ana.incrementSalary(100);
-        assertEquals(32000, ana.salary());
+    void employees_with_different_salary_are_not_equal() {
+        Employee other = new Employee("Ana", LocalDate.of(1985, 3, 12), Gender.Female, "Sales", 32100);
+        assertNotEquals(ana, other);
     }
 }

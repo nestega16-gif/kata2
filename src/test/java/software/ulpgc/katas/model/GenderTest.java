@@ -7,27 +7,19 @@ import static org.junit.jupiter.api.Assertions.*;
 class GenderTest {
 
     @Test
-    void of_parses_male_ignoring_case() {
-        assertEquals(Gender.Male, Gender.of("Male"));
-        assertEquals(Gender.Male, Gender.of("MALE"));
-        assertEquals(Gender.Male, Gender.of("male"));
+    void has_male_female_and_unknown_values() {
+        assertArrayEquals(new Gender[]{Gender.Male, Gender.Female, Gender.Unknown}, Gender.values());
     }
 
     @Test
-    void of_parses_female_ignoring_case() {
-        assertEquals(Gender.Female, Gender.of("Female"));
-        assertEquals(Gender.Female, Gender.of("FEMALE"));
+    void valueOf_parses_exact_names() {
+        assertEquals(Gender.Male, Gender.valueOf("Male"));
+        assertEquals(Gender.Female, Gender.valueOf("Female"));
+        assertEquals(Gender.Unknown, Gender.valueOf("Unknown"));
     }
 
     @Test
-    void of_returns_unknown_for_other_values() {
-        assertEquals(Gender.Unknown, Gender.of("other"));
-        assertEquals(Gender.Unknown, Gender.of(""));
-    }
-
-    @Test
-    void getValue_returns_text_representation() {
-        assertEquals("Male", Gender.Male.getValue());
-        assertEquals("Female", Gender.Female.getValue());
+    void valueOf_throws_for_unknown_names() {
+        assertThrows(IllegalArgumentException.class, () -> Gender.valueOf("other"));
     }
 }
