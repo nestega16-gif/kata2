@@ -5,6 +5,7 @@ target/
 .kotlin
 *.class
 *.jar
+employee-out.tsv
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
