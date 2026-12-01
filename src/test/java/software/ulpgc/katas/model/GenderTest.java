@@ -1,6 +1,7 @@
 package software.ulpgc.katas.model;
 
 import org.junit.jupiter.api.Test;
+import software.ulpgc.katas.architecture.model.Gender;
 
 import static org.junit.jupiter.api.Assertions.*;
 

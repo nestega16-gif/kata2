@@ -1,6 +1,8 @@
 package software.ulpgc.katas.model;
 
 import org.junit.jupiter.api.Test;
+import software.ulpgc.katas.architecture.model.Employee;
+import software.ulpgc.katas.architecture.model.Gender;
 
 import java.time.LocalDate;
 

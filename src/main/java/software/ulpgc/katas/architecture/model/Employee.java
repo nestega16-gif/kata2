@@ -1,4 +1,4 @@
-package software.ulpgc.katas.model;
+package software.ulpgc.katas.architecture.model;
 
 import java.time.LocalDate;
 
