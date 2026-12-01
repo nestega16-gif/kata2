@@ -6,6 +6,7 @@ target/
 *.class
 *.jar
 employee-out.tsv
+employee-sumary.txt
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
