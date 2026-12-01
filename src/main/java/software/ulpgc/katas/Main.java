@@ -1,6 +1,9 @@
 package software.ulpgc.katas;
 
 import software.ulpgc.katas.architecture.model.Employee;
+import software.ulpgc.katas.architecture.ports.*;
+import software.ulpgc.katas.infraestructure.adapters.FileEmployeeReader;
+import software.ulpgc.katas.infraestructure.adapters.UrlEmployeeReader;
 
 import java.util.List;
 
