@@ -1,0 +1,53 @@
+package software.ulpgc.katas.infraestructure.adapters.OUT;
+
+import software.ulpgc.katas.architecture.domain.SalarySummary;
+import software.ulpgc.katas.architecture.model.Employee;
+import software.ulpgc.katas.architecture.ports.EmployeeWriter;
+
+import java.io.*;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.stream.Collectors;
+
+public class SummaryEmployeeWriter implements EmployeeWriter {
+    private final Path file;
+
+    public SummaryEmployeeWriter(Path file) {
+        this.file = file;
+    }
+
+    @Override
+    public void write(List<Employee> employees) {
+        try(OutputStream out = new FileOutputStream(file.toFile())) {
+            writeFrom(employees, out);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void writeFrom(List<Employee> employees, OutputStream out) throws IOException {
+        writeFrom(employees, new OutputStreamWriter(out));
+    }
+
+    private void writeFrom(List<Employee> employees, Writer writer) throws IOException {
+        writer.write(parse(employees));
+    }
+
+    private String parse(List<Employee> employees) {
+        return parse(SalarySummary.from(employees));
+    }
+
+    private String parse(SalarySummary salarySummary) {
+        return salarySummary.averageSalaryByDepartment().entrySet()
+                .stream().map(this::parse)
+                .collect(Collectors.joining());
+    }
+
+    private String parse(Entry<String, Double> salaryOfDeparment){
+        return String.format("Salario medio del departemento de %s: %.2f",
+                salaryOfDeparment.getKey().toUpperCase(),
+                salaryOfDeparment.getValue());
+    }
+}

@@ -1,8 +1,9 @@
-package software.ulpgc.katas.infraestructure.adapters;
+package software.ulpgc.katas.infraestructure.adapters.IN;
 
 import software.ulpgc.katas.architecture.model.Employee;
 import software.ulpgc.katas.architecture.model.Gender;
 import software.ulpgc.katas.architecture.ports.EmployeeReader;
+import software.ulpgc.katas.infraestructure.adapters.InvalidEmployeeException;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
