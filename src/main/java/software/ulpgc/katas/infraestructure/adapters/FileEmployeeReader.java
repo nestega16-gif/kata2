@@ -16,20 +16,11 @@ public class FileEmployeeReader implements EmployeeReader {
 
     @Override
     public List<Employee> load() {
-        try(InputStream inputStream = new FileInputStream(pathName)) {
-            return loadFrom(inputStream);
+        try (InputStream in = new FileInputStream(pathName)) {
+            return new TsvEmployeeReader(in).load();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
-
-    private List<Employee> loadFrom(InputStream inputStream) {
-        return loadFrom(new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8)));
-    }
-
-    private List<Employee> loadFrom(BufferedReader reader) {
-        return reader.lines().skip(1).map(TsvParser::parse).toList();
-    }
-
 
 }
