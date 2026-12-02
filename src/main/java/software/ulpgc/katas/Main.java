@@ -3,6 +3,7 @@ package software.ulpgc.katas;
 import software.ulpgc.katas.architecture.model.Employee;
 import software.ulpgc.katas.architecture.ports.*;
 import software.ulpgc.katas.infraestructure.adapters.IN.*;
+import software.ulpgc.katas.infraestructure.adapters.InvalidSourceException;
 import software.ulpgc.katas.infraestructure.adapters.OUT.*;
 
 import java.net.MalformedURLException;
@@ -14,9 +15,9 @@ import java.util.List;
 public class Main {
 
 
-    private static final Path INPUT_FILE_PATH = Path.of("kata2","src","main","resources","employee-in.tsv");
-    private static final Path OUTPUT_FILE_PATH_1 = Path.of("kata2","src","main","resources","employee-sumary.txt");
-    private static final Path OUTPUT_FILE_PATH_2 = Path.of("kata2","src","main","resources","employee-.toutsv");
+    private static final Path INPUT_FILE_PATH = Path.of("src","main","resources","employee-in.tsv");
+    private static final Path OUTPUT_FILE_PATH_1 = Path.of("src","main","resources","employee-sumary.txt");
+    private static final Path OUTPUT_FILE_PATH_2 = Path.of("src","main","resources","employee-out.tsv");
     private static URL INPUT_URL;
 
     static void main() {
@@ -26,8 +27,8 @@ public class Main {
 
             EmployeeWriter employeeWriter1 = new SummaryEmployeeWriter(OUTPUT_FILE_PATH_1);
             employeeWriter1.write(employees1);
-        } catch (RuntimeException e) {
-            System.out.println("FICHERO NO ACCESIBLE");
+        } catch (InvalidSourceException e) {
+            System.out.println(e.getMessage());
         }
 
 
@@ -40,8 +41,8 @@ public class Main {
             employeeWriter2.write(employees2);
         } catch (MalformedURLException e) {
             System.out.println("URL INVÁLIDA");
-        } catch (RuntimeException e) {
-            System.out.println("PÁGINA WEB NO DISPONIBLE");
+        } catch (InvalidSourceException e) {
+            System.out.println(e.getMessage());
         }
 
     }

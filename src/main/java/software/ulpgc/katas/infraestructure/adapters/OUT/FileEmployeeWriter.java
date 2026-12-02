@@ -3,6 +3,7 @@ package software.ulpgc.katas.infraestructure.adapters.OUT;
 import software.ulpgc.katas.architecture.model.Employee;
 import software.ulpgc.katas.architecture.model.Gender;
 import software.ulpgc.katas.architecture.ports.EmployeeWriter;
+import software.ulpgc.katas.infraestructure.adapters.InvalidSourceException;
 
 import java.io.*;
 import java.nio.file.Path;
@@ -19,12 +20,14 @@ public class FileEmployeeWriter implements EmployeeWriter {
         try(OutputStream out = new FileOutputStream(file.toFile())){
             writeFrom(employees, out);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new InvalidSourceException("No se pudo acceder al fichero");
         }
     }
 
     private void writeFrom(List<Employee> employees, OutputStream out) throws IOException {
-        writeFrom(employees, new OutputStreamWriter(out));
+        try(Writer writer = new OutputStreamWriter(out)) {
+            writeFrom(employees, writer);
+        }
     }
 
     private void writeFrom(List<Employee> employees, Writer writer) throws IOException {
@@ -47,6 +50,7 @@ public class FileEmployeeWriter implements EmployeeWriter {
                 employee.name(),
                 employee.birthdate(),
                 employee.gender().getName(),
+                employee.department(),
                 employee.salary()
                 );
     }
