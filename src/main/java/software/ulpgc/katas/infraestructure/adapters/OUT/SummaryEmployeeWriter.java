@@ -35,7 +35,10 @@ public class SummaryEmployeeWriter implements EmployeeWriter {
     }
 
     private void writeFrom(List<Employee> employees, Writer writer) throws IOException {
-        writer.write(parse(employees));
+        String summary = parse(employees);
+        System.out.println(summary);
+        writer.write(summary);
+
     }
 
     private String parse(List<Employee> employees) {
